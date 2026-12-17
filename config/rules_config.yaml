@@ -1,0 +1,21 @@
+business:
+  target_cpa: 25.0
+  default_gross_margin: 0.60   # Break-even ROAS = 1 / 0.60 = 1.667x
+
+signals:
+  bayesian_prior_spend: 100.0  # Prior weight C for Bayesian smoothing
+  bayesian_prior_roas: 1.80    # Assumed average account ROAS
+
+rules:
+  learning_age_days: 3
+  learning_spend_cpa_mult: 2.0
+  stop_loss_roas_mult: 0.80    # Pause if ROAS < 0.8 * BE_ROAS
+  scale_up_roas_mult: 1.20     # Increase budget if ROAS >= 1.2 * BE_ROAS
+  scale_up_min_conv_3d: 3
+  scale_up_pct: 0.20           # +20%
+  scale_down_pct: 0.15         # -15%
+  max_budget_cap: 1000.0
+  min_budget_floor: 20.0
+
+backtest:
+  diminishing_returns_alpha: 0.82
